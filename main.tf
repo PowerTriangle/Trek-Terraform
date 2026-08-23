@@ -112,6 +112,20 @@ resource "oci_core_instance" "trek_server" {
   }
 }
 
+# 2. Create a permanent Reserved Public IP and bind it to the server's primary VNIC
+resource "oci_core_public_ip" "trek_reserved_ip" {
+  compartment_id = var.compartment_id
+  lifetime       = "RESERVED"
+  display_name   = "trek-reserved-ip"
+  private_ip_id  = data.oci_core_vnic_attachments.server_vnics.vnic_attachments[0]["vnic_id"] # Binds to primary VNIC
+}
+
+# Data source to automatically grab your server's VNIC ID
+data "oci_core_vnic_attachments" "server_vnics" {
+  compartment_id = var.compartment_id
+  instance_id    = oci_core_instance.trek_server.id
+}
+
 output "instance_public_ip" {
   description = "The public IP address of your Trek server instance."
   value       = oci_core_instance.trek_server.public_ip
