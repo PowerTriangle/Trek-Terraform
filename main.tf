@@ -102,7 +102,7 @@ resource "oci_core_instance" "trek_server" {
 
   create_vnic_details {
     subnet_id        = oci_core_subnet.trek_subnet.id
-    assign_public_ip = true
+    assign_public_ip = false
 
   }
 
